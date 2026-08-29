@@ -8,7 +8,7 @@ template_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 'te
 app = Flask(__name__, template_folder=template_dir)
 
 WA_API_URL = "https://api.fonnte.com/send"
-DEFAULT_TOKEN = "XNCVDuqaY6FBdm3tauZf"
+DEFAULT_TOKEN = "ATvbL7xAWCTgXmjFm9M9"
 
 def normalize_number(raw):
     number = re.sub(r"\D", "", raw)
