@@ -214,7 +214,7 @@ button:disabled { opacity: 0.5; cursor: not-allowed; }
         </div>
         <div class="form-group full">
             <div style="display: flex; gap: 10px;">
-                <textarea id="tokenInput" rows="2" style="flex: 1;" placeholder="Masukkan Token Device Fonnte">XNCVDuqaY6FBdm3tauZf</textarea>
+                <textarea id="tokenInput" rows="2" style="flex: 1;" placeholder="Masukkan Token Device Fonnte">ATvbL7xAWCTgXmjFm9M9</textarea>
                 <button type="button" onclick="saveTokenToLocal()" class="btn-save">💾 Simpan</button>
             </div>
         </div>
@@ -326,7 +326,7 @@ document.getElementById("blastForm").addEventListener("submit", async function(e
     
     const tokenLines = document.getElementById("tokenInput").value.split("\n")
         .map(t => t.trim()).filter(t => t.length > 0);
-    const tokens = tokenLines.length > 0 ? tokenLines : ["XNCVDuqaY6FBdm3tauZf"];
+    const tokens = tokenLines.length > 0 ? tokenLines : ["ATvbL7xAWCTgXmjFm9M9"];
 
     const btn = document.getElementById("btnSubmit");
     const btnStop = document.getElementById("btnStop");
