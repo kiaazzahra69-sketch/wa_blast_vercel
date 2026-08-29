@@ -3,6 +3,7 @@ import re
 import requests
 from flask import Flask, render_template, request, jsonify
 
+# Path templates
 template_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 'templates'))
 app = Flask(__name__, template_folder=template_dir)
 
@@ -17,11 +18,14 @@ def normalize_number(raw):
         number = "62" + number
     return number
 
-@app.route("/")
+# Menerima rute root dan rute proxy Vercel
+@app.route("/", methods=["GET"])
+@app.route("/api/index", methods=["GET"])
 def index():
     return render_template("dashboard.html")
 
 @app.route("/send-single", methods=["POST"])
+@app.route("/api/index/send-single", methods=["POST"])
 def send_single():
     data = request.get_json(silent=True) or {}
     raw_number = data.get("number", "")
@@ -51,6 +55,5 @@ def send_single():
     except Exception as e:
         return jsonify({"status": False, "number": clean_number, "reason": str(e)})
 
-# Vercel mencari WSGI callable bernama 'app'
 if __name__ == "__main__":
     app.run(debug=True, port=5000)
