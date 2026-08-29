@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>WhatsApp Blast PRO – Custom Delay & Multi-Account</title>
+<title>WhatsApp Blast PRO – Vercel Edition</title>
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
 
 <style>
@@ -14,7 +14,6 @@
     --panel-bg: rgba(10, 18, 32, 0.85);
     --border-glow: rgba(0, 234, 255, 0.4);
     --danger: #ff3b3b;
-    --warning: #ffb800;
 }
 
 * { box-sizing: border-box; }
@@ -27,13 +26,13 @@ body {
     min-height: 100vh;
 }
 .container {
-    max-width: 920px;
+    max-width: 900px;
     margin: auto;
     background: var(--panel-bg);
     backdrop-filter: blur(16px);
     border-radius: 24px;
     border: 1px solid var(--border-glow);
-    box-shadow: 0 0 40px rgba(0, 234, 255, 0.15), inset 0 0 30px rgba(0, 255, 156, 0.08);
+    box-shadow: 0 0 40px rgba(0, 234, 255, 0.15);
     padding: 30px;
 }
 .header {
@@ -41,8 +40,6 @@ body {
     justify-content: space-between;
     align-items: center;
     margin-bottom: 25px;
-    flex-wrap: wrap;
-    gap: 10px;
 }
 .header h2 {
     margin: 0;
@@ -59,8 +56,6 @@ body {
     font-size: 12px;
     font-weight: 700;
 }
-
-/* Device Manager Card */
 .device-box {
     background: rgba(2, 6, 18, 0.9);
     border: 1px solid rgba(0, 255, 156, 0.3);
@@ -70,26 +65,21 @@ body {
 }
 .device-box-title {
     font-family: 'Orbitron', sans-serif;
-    font-size: 14px;
+    font-size: 13px;
     color: var(--neon-green);
     margin-bottom: 10px;
     display: flex;
-    align-items: center;
     justify-content: space-between;
 }
-.preset-btn {
-    padding: 8px 14px;
-    font-size: 12px;
+.btn-save {
+    padding: 8px 18px;
     background: var(--neon-cyan);
     color: #000;
-    border: 1px solid var(--neon-cyan);
+    border: none;
     border-radius: 8px;
     cursor: pointer;
-    font-weight: bold;
-    transition: 0.2s;
+    font-weight: 700;
 }
-.preset-btn:hover { opacity: 0.9; }
-
 .form-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -114,14 +104,13 @@ textarea, input {
     font-size: 14px;
     color: #eaffff;
     font-family: inherit;
-    transition: 0.25s;
 }
 textarea:focus, input:focus {
     outline: none;
     border-color: var(--neon-green);
     box-shadow: 0 0 12px rgba(0,255,156,.6);
 }
-.btn-group {
+.btn-container {
     grid-column: span 2;
     display: flex;
     gap: 12px;
@@ -137,8 +126,7 @@ button.submit-btn {
     color: #00130b;
     background: linear-gradient(135deg, var(--neon-green), var(--neon-cyan));
     cursor: pointer;
-    box-shadow: 0 0 25px rgba(0,255,156,.9), 0 0 45px rgba(0,234,255,.6);
-    transition: transform .2s;
+    box-shadow: 0 0 25px rgba(0,255,156,.9);
     font-weight: 700;
 }
 button.stop-btn {
@@ -148,14 +136,12 @@ button.stop-btn {
     font-family: 'Orbitron', sans-serif;
     font-size: 16px;
     color: #fff;
-    background: linear-gradient(135deg, #ff3b3b, #c70000);
+    background: #ff3b3b;
     cursor: pointer;
-    box-shadow: 0 0 20px rgba(255,59,59,.7);
     font-weight: 700;
     display: none;
 }
-button.submit-btn:hover { transform: translateY(-2px); }
-button.submit-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+button:disabled { opacity: 0.5; cursor: not-allowed; }
 
 .progress-card {
     margin-top: 30px;
@@ -165,7 +151,7 @@ button.submit-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none;
     border: 1px solid rgba(0,234,255,.25);
 }
 .progress-card h4 {
-    margin-top: 0;
+    margin: 0 0 15px 0;
     font-family: 'Orbitron', sans-serif;
     color: var(--neon-cyan);
 }
@@ -206,17 +192,9 @@ button.submit-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none;
 .log-fail { color: var(--danger); margin: 4px 0; }
 .log-info { color: var(--neon-cyan); margin: 4px 0; }
 
-.footer {
-    margin-top: 30px;
-    text-align: center;
-    font-size: 14px;
-    color: #6defff;
-    font-family: Consolas, monospace;
-}
-
 @media(max-width: 650px) {
     .form-grid { grid-template-columns: 1fr; }
-    .btn-group { flex-direction: column; }
+    .btn-container { flex-direction: column; }
 }
 </style>
 </head>
@@ -225,50 +203,46 @@ button.submit-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none;
 <div class="container">
     <div class="header">
         <h2>WHATSAPP BLAST PANEL</h2>
-        <span class="badge">ADMIN</span>
+        <span class="badge">FONNTE CLOUD</span>
     </div>
 
-    <!-- PENGATURAN TOKEN DINAMIS -->
+    <!-- PENGATURAN TOKEN -->
     <div class="device-box">
         <div class="device-box-title">
-            <span>⚙️ PENGATURAN TOKEN WHATSAPP (SENDER / ROTASI)</span>
-            <span id="saveStatus" style="font-size: 12px; color: var(--neon-green);"></span>
+            <span>⚙️ PENGATURAN TOKEN WHATSAPP</span>
+            <span id="saveStatus" style="color: var(--neon-green);"></span>
         </div>
-        
         <div class="form-group full">
-            <label>Token Device Fonnte (Bisa 1 token atau lebih, pisahkan dengan baris baru untuk rotasi otomatis):</label>
-            <div style="display: flex; gap: 10px; align-items: flex-start;">
-                <textarea id="tokenInput" rows="2" style="flex: 1;" placeholder="XNCVDuqaY6FBdm3tauZf&#10;TOKEN_DEVICE_KEDUA (Opsional)">XNCVDuqaY6FBdm3tauZf</textarea>
-                <button type="button" onclick="saveTokenToLocal()" class="preset-btn" style="padding: 12px 18px;">💾 Simpan</button>
+            <div style="display: flex; gap: 10px;">
+                <textarea id="tokenInput" rows="2" style="flex: 1;" placeholder="Masukkan Token Device Fonnte">XNCVDuqaY6FBdm3tauZf</textarea>
+                <button type="button" onclick="saveTokenToLocal()" class="btn-save">💾 Simpan</button>
             </div>
-            <small style="color: #6defff; margin-top: 6px; font-size: 12px;">
-                💡 *Jika nomor kena banned, tinggal ganti token di sini. Jika memasukkan beberapa token, pesan akan dikirim bergantian (Round-Robin).*
-            </small>
         </div>
     </div>
 
+    <!-- FORM BLAST UTAMA -->
     <form id="blastForm" class="form-grid">
         <div class="form-group full">
             <label>Nomor Tujuan (1 nomor per baris):</label>
-            <textarea id="numbers" rows="5" required placeholder="08123456789&#10;+62 812-3456-7890&#10;089566112495"></textarea>
+            <textarea id="numbers" rows="5" required placeholder="08123456789&#10;+62 812-3456-7890"></textarea>
         </div>
 
         <div class="form-group full">
             <label>Isi Pesan:</label>
-            <textarea id="message" rows="4" required placeholder="Halo, ini adalah pesan broadcast..."></textarea>
+            <textarea id="message" rows="4" required placeholder="Tulis isi broadcast Anda..."></textarea>
         </div>
 
         <div class="form-group">
-            <label>Delay Antar Pesan (Bebas: misal 5, 10, 30, atau 60 detik):</label>
-            <input type="number" id="delay" value="10" min="0" placeholder="Detik delay">
+            <label>Delay Antar Pesan (Detik):</label>
+            <input type="number" id="delay" value="10" min="0">
         </div>
 
         <div class="form-group">
-            <label>Status Eksekutor</label>
+            <label>Status Server</label>
             <input type="text" id="engineStatus" value="STANDBY / SIAP" disabled>
         </div>
 
-        <div class="btn-group">
+        <div class="btn-container">
             <button type="submit" id="btnSubmit" class="submit-btn">🚀 EXECUTE CLOUD BLAST</button>
             <button type="button" id="btnStop" onclick="stopBlast()" class="stop-btn">🛑 HENTIKAN</button>
         </div>
@@ -283,17 +257,13 @@ button.submit-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none;
             <span>Total: <b id="total">0</b></span>
             <span>Success: <b id="sent">0</b></span>
             <span>Failed: <b id="failed">0</b></span>
-            <span>Sisa Waktu Delay: <b id="countdownTimer" style="color: var(--neon-pink);">-</b></span>
+            <span>Delay Countdown: <b id="countdownTimer" style="color: var(--neon-pink);">-</b></span>
         </div>
     </div>
 
     <div class="logs" id="logs">
-        Status: Sistem siap mengirim pesan...
+        Status: Menunggu eksekusi blast...
     </div>
-</div>
-
-<div class="footer">
-© 2026 TPH • WhatsApp Blast
 </div>
 
 <script>
@@ -301,20 +271,20 @@ let IS_RUNNING = false;
 let STOP_REQUESTED = false;
 
 window.addEventListener("DOMContentLoaded", () => {
-    const savedToken = localStorage.getItem("FONNTE_TOKENS");
-    if (savedToken) {
-        document.getElementById("tokenInput").value = savedToken;
+    const saved = localStorage.getItem("FONNTE_TOKENS");
+    if (saved) {
+        document.getElementById("tokenInput").value = saved;
     }
 });
 
 function saveTokenToLocal() {
-    const tokenVal = document.getElementById("tokenInput").value.trim();
-    if (tokenVal) {
-        localStorage.setItem("FONNTE_TOKENS", tokenVal);
-        const status = document.getElementById("saveStatus");
-        status.innerText = "✅ Token Berhasil Disimpan!";
-        setTimeout(() => { status.innerText = ""; }, 3000);
+    const val = document.getElementById("tokenInput").value.trim();
+    if (!val) {
+        alert("⚠️ Kolom token tidak boleh kosong!");
+        return;
     }
+    localStorage.setItem("FONNTE_TOKENS", val);
+    alert("✅ Token berhasil disimpan!");
 }
 
 function stopBlast() {
@@ -323,7 +293,7 @@ function stopBlast() {
         const logsEl = document.getElementById("logs");
         const div = document.createElement("div");
         div.className = "log-fail";
-        div.textContent = "🛑 Perintah penghentian diterima. Menyelesaikan pesan terakhir...";
+        div.textContent = "🛑 Perintah berhenti diterima...";
         logsEl.prepend(div);
     }
 }
@@ -343,21 +313,18 @@ async function runCountdown(seconds) {
 document.getElementById("blastForm").addEventListener("submit", async function(e) {
     e.preventDefault();
 
-    const rawNumbers = document.getElementById("numbers").value.split("
-")
+    const rawNumbers = document.getElementById("numbers").value.split("\n")
         .map(n => n.trim()).filter(n => n.length >= 10);
-    
+
     if (rawNumbers.length === 0) {
-        alert("Harap masukkan minimal 1 nomor tujuan yang valid!");
+        alert("⚠️ Masukkan minimal 1 nomor tujuan yang valid (minimal 10 digit)!");
         return;
     }
 
     const message = document.getElementById("message").value;
     const delaySec = parseInt(document.getElementById("delay").value) || 0;
     
-    // Ambil list token (mendukung multi token / round robin)
-    const tokenLines = document.getElementById("tokenInput").value.split("
-")
+    const tokenLines = document.getElementById("tokenInput").value.split("\n")
         .map(t => t.trim()).filter(t => t.length > 0);
     const tokens = tokenLines.length > 0 ? tokenLines : ["XNCVDuqaY6FBdm3tauZf"];
 
@@ -370,8 +337,8 @@ document.getElementById("blastForm").addEventListener("submit", async function(e
     STOP_REQUESTED = false;
     btn.disabled = true;
     btnStop.style.display = "block";
-    engineStatus.value = "RUNNING BLAST...";
-    logsEl.innerHTML = "<div class='log-info'>🚀 Memulai antrean pengiriman...</div>";
+    engineStatus.value = "RUNNING...";
+    logsEl.innerHTML = "<div class='log-info'>🚀 Memulai proses blast...</div>";
 
     let sent = 0;
     let failed = 0;
@@ -386,13 +353,13 @@ document.getElementById("blastForm").addEventListener("submit", async function(e
         if (STOP_REQUESTED) {
             const div = document.createElement("div");
             div.className = "log-fail";
-            div.textContent = `🛑 Proses dihentikan oleh pengguna pada antrean ke-${i + 1}.`;
+            div.textContent = `🛑 Dihentikan oleh pengguna pada nomor ke-${i + 1}.`;
             logsEl.prepend(div);
             break;
         }
 
         const number = rawNumbers[i];
-        const activeToken = tokens[i % tokens.length]; // Rotasi akun jika > 1 token
+        const activeToken = tokens[i % tokens.length];
 
         try {
             const res = await fetch("/send-single", {
@@ -422,7 +389,7 @@ document.getElementById("blastForm").addEventListener("submit", async function(e
             failed++;
             const div = document.createElement("div");
             div.className = "log-fail";
-            div.textContent = `❌ [${i + 1}/${total}] ${number} - Network Error`;
+            div.textContent = `❌ [${i + 1}/${total}] ${number} - Gagal / Network Error`;
             logsEl.prepend(div);
         }
 
@@ -431,7 +398,6 @@ document.getElementById("blastForm").addEventListener("submit", async function(e
         const percent = Math.floor(((sent + failed) / total) * 100);
         document.getElementById("progress").style.width = percent + "%";
 
-        // Delay antar pesan jika masih ada antrean berikutnya
         if (delaySec > 0 && i < total - 1 && !STOP_REQUESTED) {
             await runCountdown(delaySec);
         }
@@ -444,6 +410,5 @@ document.getElementById("blastForm").addEventListener("submit", async function(e
     document.getElementById("countdownTimer").innerText = "-";
 });
 </script>
-
 </body>
 </html>
